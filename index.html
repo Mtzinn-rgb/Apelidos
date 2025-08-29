@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Escolha seu Apelido ❤️</title>
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    overflow: hidden;
+    background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    text-align: center;
+    color: #fff;
+  }
+  h1 {
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+    z-index: 2;
+    position: relative;
+  }
+  .buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    z-index: 2;
+    position: relative;
+  }
+  button {
+    background: #fff;
+    color: #ff4d6d;
+    font-size: 1.2rem;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 25px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    cursor: pointer;
+    transition: transform 0.2s, background 0.3s;
+  }
+  button:hover {
+    transform: scale(1.05);
+    background: #ffe6eb;
+  }
+  #message {
+    display: none;
+    font-size: 1.5rem;
+    margin-top: 30px;
+    z-index: 2;
+    position: relative;
+  }
+  canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+  }
+</style>
+</head>
+<body>
+<h1>Quais apelidos posso te chamar? 💖</h1>
+<div class="buttons" id="buttons">
+  <button onclick="choose('Meu bem 💕')">Meu bem 💕</button>
+  <button onclick="choose('Amor ❤️')">Amor ❤️</button>
+  <button onclick="choose('Princesa 👑')">Princesa 👑</button>
+  <button onclick="choose('Linda 🌸')">Linda 🌸</button>
+</div>
+<div id="message"></div>
+<canvas id="confetti"></canvas>
+
+<script>
+const canvas = document.getElementById('confetti');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let confetti = [];
+let confettiActive = false;
+
+function createConfettiPiece() {
+  return {
+    x: Math.random() * canvas.width,
+    y: -10,
+    r: Math.random() * 4 + 2,
+    color: `hsl(${Math.random()*360}, 100%, 50%)`,
+    speed: Math.random() * 2 + 1,
+    tilt: Math.random() * 10 - 5,
+    tiltSpeed: Math.random() * 0.05 + 0.02
+  };
+}
+
+function draw() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  if(confettiActive){
+    confetti.forEach(c => {
+      ctx.beginPath();
+      ctx.lineWidth = c.r;
+      ctx.strokeStyle = c.color;
+      ctx.moveTo(c.x + c.tilt, c.y);
+      ctx.lineTo(c.x + c.tilt + c.r / 2, c.y + c.r);
+      ctx.stroke();
+
+      c.y += c.speed;
+      c.tilt += c.tiltSpeed;
+
+      if(c.y > canvas.height) {
+        c.x = Math.random() * canvas.width;
+        c.y = -10;
+        c.r = Math.random() * 4 + 2;
+        c.color = `hsl(${Math.random()*360}, 100%, 50%)`;
+        c.speed = Math.random() * 2 + 1;
+        c.tilt = Math.random() * 10 - 5;
+        c.tiltSpeed = Math.random() * 0.05 + 0.02;
+      }
+    });
+  }
+  requestAnimationFrame(draw);
+}
+
+draw();
+
+function choose(apelido){
+  document.getElementById('buttons').style.display = 'none';
+  const msg = document.getElementById('message');
+  msg.innerHTML = `Legal! Vou te chamar de "${apelido}" 🥳`;
+  msg.style.display = 'block';
+
+  // Ativa os confetes
+  confettiActive = true;
+  for(let i=0; i<100; i++){
+    confetti.push(createConfettiPiece());
+  }
+}
+</script>
+</body>
+</html>
